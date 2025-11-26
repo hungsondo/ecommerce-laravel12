@@ -14,6 +14,9 @@ Route::post('register', [AuthController::class, 'register']);
 Route::post('login', [AuthController::class, 'login'])->name('login');
 Route::post('forgot-password', [AuthController::class, 'forgotPassword']);
 Route::post('reset-password', [AuthController::class, 'resetPassword']);
+Route::get('phpinfo', function (){
+    phpinfo();
+});
 
 Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verify'])
     ->middleware(['signed'])
@@ -58,6 +61,7 @@ Route::middleware('auth:api')->group(function () {
         Route::put('{id}/cancel', [OrderController::class, 'cancel']);
         Route::get('', [OrderController::class, 'index']);
         Route::get('{id}', [OrderController::class, 'get']);
+        Route::get('/stripe/test', [OrderController::class, 'test']);
     });
 });
 
